@@ -5,14 +5,14 @@
     "title": "DMV Vehicle Radar",
     "subtitle": "Daily Car Dealer Scan, up to 50 miles from ZIP 20019",
     "runDate": "2026-12-04",
-    "asOf": "Recovered December 4 partial scan; eight research leads, three older leads; zero verified recommendations",
-    "sourceLabel": "December 4 automation output, not independently rechecked"
+    "asOf": "December 4 research, 11 candidate records; one individual listing page checked and one over-budget listing identified. Full scan incomplete.",
+    "sourceLabel": "December 4 archived research plus two December 4 individual listing checks"
   },
   "notes": {
     "dayRule": "Current attempt is partial; previous dashboard dated 2026-11-23. No completed comparison.",
     "statusRule": "Moved means verified lineup or price/fee differences from the previous dashboard, not merely first-time population. Quiet means no meaningful verified change.",
     "dateRule": "Dates are planning holds, not seller deadlines. Countdowns use your device's local date and passed dates are hidden.",
-    "qualityRule": "Research leads only; individual verification and Notion writes incomplete.",
+    "qualityRule": "One individual listing page accessible; dealer availability and fees still outstanding. 2009 Highlander Hybrid exceeds Tier 1 cap based on newer JD Power price plus fee. Other leads not rechecked.",
     "thresholds": {
       "quietMax": 1,
       "normalMax": 3
@@ -21,16 +21,16 @@
   },
   "metrics": [
     {
-      "label": "Verified listings",
-      "value": "0"
+      "label": "Individual listing checked",
+      "value": "1"
     },
     {
-      "label": "Dec 4 leads",
-      "value": "8"
+      "label": "Over-budget listing",
+      "value": "1"
     },
     {
-      "label": "Older leads",
-      "value": "3"
+      "label": "Other research records",
+      "value": "9"
     }
   ],
   "holds": [],
@@ -39,16 +39,16 @@
       "id": "tier-1",
       "title": "Tier 1. Most Desirable",
       "status": "Quiet",
-      "lead": "Dec 4 unverified leads: 2007 Highlander Sport AWD $9,294; 2013 Highlander Limited AWD $8,988; 2009 Highlander Hybrid Limited AWD $9,996. Older leads in rows are dated Dec 3. No confirmed tier eligibility.",
+      "lead": "December 4: 2007 Highlander Sport $9,294 (individual listing accessible, dealer fees outstanding); 2013 Highlander Limited $8,988 (search lead); 2009 Highlander Hybrid $12,996+ (over Tier 1 cap). Other dated leads are displayed below.",
       "source": {
         "label": "December 4 partial report",
         "url": "https://github.com/AlphaLewis/ChatGPT/blob/main/vehicle-dashboard/reports/2026-12-04.md"
       },
       "rows": [
         {
-          "label": "Dec 4 unverified lead: 2007 Highlander Sport AWD",
-          "value": "$9,294",
-          "detail": "102,950 mi; Falls Church; fee treatment unresolved",
+          "label": "Individual listing accessible, dealer unconfirmed: 2007 Highlander Sport AWD",
+          "value": "$9,294 advertised | 102,950 mi",
+          "detail": "December 4 individual AutoCheck listing accessed, VIN JTEEP21A770195301, Ammoury Auto, Falls Church. Processing fees excluded, seller possession and total cost unconfirmed.",
           "url": "https://autocheck.carzing.com/detail/va/falls-church/2007-toyota-highlander-sport/df1280da-8278-4bfc-1e52-08df4d2275e8/"
         },
         {
@@ -58,10 +58,10 @@
           "url": "https://www.truecar.com/used-cars-for-sale/listings/toyota/highlander/price-below-10000/location-fairfax-va/"
         },
         {
-          "label": "Dec 4 unverified lead: 2009 Highlander Hybrid Limited AWD",
-          "value": "$9,996",
-          "detail": "141,587 mi; Fairfax; inconsistent pricing and hybrid risks",
-          "url": "https://www.jdpower.com/inventory/2009/toyota/highlander-hybrid/fairfax-va/jteew44a492029867?dealercode=156928"
+          "label": "Over budget, price conflict: 2009 Highlander Hybrid Limited AWD",
+          "value": "$12,996+ before tax | 141,587 mi",
+          "detail": "December 4 J.D. Power individual listing shows $11,201 plus explicitly excluded $1,795 processing fee, exceeding $10,000 cap. Earlier $9,996 figure is stale/conflicting. Do not contact as Tier 1 candidate.",
+          "url": "https://www.jdpower.com/inventory/2009/toyota/highlander-hybrid/fairfax-va/jteew44a492029867?dealercode=9658264"
         },
         {
           "label": "Unverified lead: 2010 Toyota RAV4 V6 4WD",
