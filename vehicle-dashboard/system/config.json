@@ -1,0 +1,18 @@
+{
+  "timezone": "America/New_York",
+  "branch": "main",
+  "dashboard_path": "vehicle-dashboard/index.html",
+  "reports_dir": "vehicle-dashboard/reports",
+  "data_dir": "vehicle-dashboard/data",
+  "dashboard_url": "https://alphalewis.github.io/ChatGPT/vehicle-dashboard/",
+  "report_url_base": "https://github.com/AlphaLewis/ChatGPT/blob/main/vehicle-dashboard/reports/",
+  "section_ids": ["tier-1", "tier-2", "tier-3", "best-5", "saturday-window", "daily-changes"],
+  "tier_caps": {"1": 10000, "2": 7000, "3": 5000},
+  "max_miles_purchase": 50,
+  "max_lease_payment": 400,
+  "lease_models": ["Subaru Crosstrek", "Subaru Forester", "Honda HR-V", "Honda CR-V", "Toyota Corolla Cross", "Mazda CX-30", "Hyundai Kona"],
+  "blocked_sellers": ["woodbridge (public )?auto auction"],
+  "private_patterns": ["[\\w.+-]+@[\\w-]+\\.[a-z]{2,}", "\\b(ghp_|github_pat_|xox[bp]-|secret_|ntn_|sk-)[A-Za-z0-9_-]{8,}", "transportation budget"],
+  "publish_attempts": 4,
+  "fallback_after_local_time": "06:30"
+}

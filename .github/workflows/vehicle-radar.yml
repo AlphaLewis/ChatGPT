@@ -1,0 +1,38 @@
+name: Vehicle Radar safety net
+# Runs without any AI. If the morning scan has not published by 6:30 AM Eastern,
+# it publishes a truthful status report. Two start times cover daylight saving time;
+# the script checks local time and does nothing when today is already published.
+on:
+  schedule:
+    - cron: "50 10 * * *"
+    - cron: "50 11 * * *"
+  workflow_dispatch:
+  push:
+    paths: ["vehicle-dashboard/**"]
+permissions:
+  contents: write
+concurrency:
+  group: vehicle-radar
+  cancel-in-progress: false
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Test the publisher
+        run: python3 -m unittest discover -s vehicle-dashboard/system/tests
+      - name: Check the live dashboard data
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, "vehicle-dashboard/system")
+          import radar
+          radar.check_board(radar.read_board(pathlib.Path("vehicle-dashboard/index.html").read_text()))
+          PY
+      - name: Publish a status report if today is missing
+        if: github.event_name != 'push'
+        run: cp -r vehicle-dashboard/system "$RUNNER_TEMP/system" && python3 "$RUNNER_TEMP/system/radar.py" fallback --repo .
