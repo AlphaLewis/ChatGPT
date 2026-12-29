@@ -29,7 +29,7 @@
       "crosscheck": "CARFAX",
       "note": "Same $9,898 total as December 28. On December 28 CARFAX showed 42 service records and a pre-purchase inspection on 08/30/26, but 3 or more owners where AutoCheck shows 2",
       "inspect": "AWD and transfer case, water pump, oil cooler lines, struts, rust, transmission fluid",
-      "why": "Heated leather seats, chain-driven V6, and the best documented service history of the day.",
+      "why": "Heated leather seats, chain-driven V6, and 42 service records shown by CARFAX on December 28.",
       "target": 9300,
       "life": "about 5.5 years (iSeeCars estimate)",
       "risks": "Age and 166,000 miles; owner count differs between AutoCheck and CARFAX."
@@ -83,7 +83,7 @@
       "provisional": false,
       "note": "Same $8,476 total as December 28; it was $8,976 with fee in September",
       "inspect": "Oil use, cooling system, struts, wheel bearings, underbody rust",
-      "why": "One owner, lowest miles of the Highlanders here, and a lower total than in September.",
+      "why": "One owner, 141,000 miles, and a lower total than in September.",
       "target": 7900,
       "life": "5 years or more (radar estimate)",
       "risks": "Front-wheel drive, no heated seats, on the market for months; ask why."
@@ -436,7 +436,7 @@
       "provisional": true,
       "inspect": "Timing belt and water pump proof, oil leaks, AWD, rust",
       "note": "Same $9,294 total since December 5",
-      "why": "A preferred model with one owner and the lowest miles of any Highlander here.",
+      "why": "A preferred model with one owner and just under 103,000 miles.",
       "target": 8800,
       "life": "5 years or more (radar estimate)",
       "risks": "19 years old; the 3.3L V6 uses a timing belt, so ask for replacement proof. Seller is not named."
