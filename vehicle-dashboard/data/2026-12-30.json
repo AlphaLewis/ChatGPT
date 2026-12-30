@@ -1,9 +1,9 @@
 {
   "date": "2026-12-30",
-  "stage": "partial",
-  "summary": "First pass: Highlander and RAV4 searches plus a recheck of every CarGurus listing from December 29. 51 vehicles listed, 50 opened today. No seller has been contacted.",
-  "source_label": "CarGurus",
-  "day_rule": "Partial publication. Craigslist, dealers and leases follow in the full run.",
+  "stage": "final",
+  "summary": "67 vehicles listed. 58 were opened on their own listing page or detail record today; 9 could not be opened and carry earlier information without a score. No seller has been contacted, so availability is unconfirmed.",
+  "source_label": "CarGurus, Craigslist, dealer pages and lease guides",
+  "day_rule": "Full run published. Coverage gaps are listed in the report.",
   "comparison_available": true,
   "vehicles": [
     {
@@ -481,7 +481,7 @@
       "certification": "Not certified",
       "provisional": false,
       "inspect": "Water pump, oil cooler lines, AWD, rust",
-      "note": "Seller matched by VIN on December 29 through its Craigslist ad. That ad shows $8,995 plus an $895 fee, or $9,890, while CarGurus shows $8,495 plus $895, or $9,390. Get the lower total in writing",
+      "note": "Seller matched by VIN on December 29 through its Craigslist ad. That ad showed $8,995 plus an $895 fee, or $9,890, while CarGurus still shows $8,495 plus $895, or $9,390. Get the lower total in writing",
       "crosscheck": "Craigslist",
       "why": "One owner, V6 and four-wheel drive, with the seller now identified.",
       "target": 8900,
@@ -1221,18 +1221,385 @@
       "target": 8700,
       "life": "6 years or more (radar estimate)",
       "risks": "The seller is not named by CarGurus, so confirm the dealer and address first; heated seats are not listed."
+    },
+    {
+      "id": "crv15",
+      "label": "2015 Honda CR-V EX AWD",
+      "tier": 1,
+      "total": 8398,
+      "mileage": 166886,
+      "url": "https://www.cargurus.com/details/463212197",
+      "vin": "2HKRM4H55FH664938",
+      "location": "Chantilly, VA",
+      "miles_away": 29,
+      "score": 8.2,
+      "source": "CarGurus",
+      "seller": "Dealer not named by CarGurus",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per AutoCheck",
+      "history": "1 owner, no accidents reported (AutoCheck via CarGurus)",
+      "heated": "Yes",
+      "certification": "Not certified",
+      "provisional": true,
+      "inspect": "CVT fluid history and smoothness, idle vibration, A/C, rear differential fluid, rust, CARFAX",
+      "note": "First record opened today, with a listing photo dated November 2, so it was missed by earlier scans. Total includes an $899 fee. Dealer rating is 3.8 out of 5",
+      "why": "One owner, heated seats, AWD and the newest model year among the leaders, for about $1,000 less than the 2014 CR-V in Arlington.",
+      "target": 7900,
+      "life": "5 years or more (radar estimate)",
+      "risks": "The seller is not named by CarGurus. It is priced well below similar CR-Vs, so read a full history report and check the CVT (automatic transmission) before going."
+    },
+    {
+      "id": "crv09e",
+      "label": "2009 Honda CR-V EX FWD",
+      "tier": 1,
+      "total": 8620,
+      "mileage": 115898,
+      "url": "https://www.cargurus.com/details/464977964",
+      "vin": "3CZRE38589G704427",
+      "location": "Alexandria, VA",
+      "miles_away": 7,
+      "score": 7.4,
+      "source": "CarGurus",
+      "seller": "Dealer not named by CarGurus",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per AutoCheck",
+      "history": "2 owners, no accidents reported (AutoCheck via CarGurus)",
+      "heated": "Not listed",
+      "certification": "Not certified",
+      "provisional": true,
+      "inspect": "Water pump, VTC rattle at cold start, A/C, rust",
+      "note": "First record opened today; it may have been listed earlier. Front-wheel drive. Total includes a $995 fee"
+    },
+    {
+      "id": "rx07",
+      "label": "2007 Lexus RX 350 AWD",
+      "tier": 1,
+      "total": 8590,
+      "mileage": 133955,
+      "url": "https://www.cargurus.com/details/455633183",
+      "vin": "2T2HK31U77C032861",
+      "location": "Arlington, VA",
+      "miles_away": 8,
+      "score": 7.2,
+      "source": "CarGurus",
+      "seller": "Dealer not named by CarGurus",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per AutoCheck",
+      "history": "3 owners, no accidents reported (AutoCheck via CarGurus)",
+      "heated": "Yes",
+      "certification": "Not certified",
+      "provisional": true,
+      "inspect": "Water pump, oil cooler lines, steering rack, AWD, rust",
+      "note": "First record opened today; it may have been listed earlier. Leather seats listed. Dealer rating is 3.7 out of 5"
+    },
+    {
+      "id": "rx10h",
+      "label": "2010 Lexus RX 450h Hybrid AWD",
+      "tier": 1,
+      "total": 9449,
+      "mileage": 171677,
+      "url": "https://www.cargurus.com/details/456940391",
+      "vin": "JTJBC1BA3A2412766",
+      "location": "Sterling, VA",
+      "miles_away": 31,
+      "score": 7.1,
+      "source": "CarGurus",
+      "seller": "Dealer not named by CarGurus",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per AutoCheck",
+      "history": "1 owner, no accidents reported (AutoCheck via CarGurus)",
+      "heated": "Yes",
+      "certification": "Not certified",
+      "provisional": true,
+      "inspect": "Hybrid battery health test, inverter cooling, brake actuator, water pump, rust",
+      "note": "First record opened today; it may have been listed earlier. Leather seats listed"
+    },
+    {
+      "id": "rx08",
+      "label": "2008 Lexus RX 350 AWD",
+      "tier": 1,
+      "total": 8498,
+      "mileage": 154869,
+      "url": "https://www.cargurus.com/details/460421136",
+      "vin": "2T2HK31U08C083474",
+      "location": "Sterling, VA",
+      "miles_away": 26,
+      "score": 7.1,
+      "source": "CarGurus",
+      "seller": "Dealer not named by CarGurus",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per AutoCheck",
+      "history": "2 owners, no accidents reported (AutoCheck via CarGurus)",
+      "heated": "Not listed",
+      "certification": "Not certified",
+      "provisional": true,
+      "inspect": "Water pump, oil cooler lines, steering rack, AWD, rust",
+      "note": "First record opened today; it may have been listed earlier. Total includes a $199 fee"
+    },
+    {
+      "id": "rx10b",
+      "label": "2010 Lexus RX 350 AWD (182,000 miles)",
+      "tier": 1,
+      "total": 8549,
+      "mileage": 182485,
+      "url": "https://www.cargurus.com/details/458169132",
+      "vin": "2T2BK1BA7AC037824",
+      "location": "Sterling, VA",
+      "miles_away": 31,
+      "score": 7.0,
+      "source": "CarGurus",
+      "seller": "Dealer not named by CarGurus",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per AutoCheck",
+      "history": "2 owners, no accidents reported (AutoCheck via CarGurus)",
+      "heated": "Yes",
+      "certification": "Not certified",
+      "provisional": true,
+      "inspect": "Water pump, oil cooler lines, steering rack, AWD, rust",
+      "note": "First record opened today; it may have been listed earlier. Leather seats listed"
+    },
+    {
+      "id": "hl05",
+      "label": "2005 Toyota Highlander V6 AWD",
+      "tier": 3,
+      "advertised": 4700,
+      "mileage": 144000,
+      "url": "https://www.craigslist.org/view/d/herndon-2005-toyota-highlander-v6-awd/8ZR74THnT3BewX5aHfrMu2",
+      "location": "Herndon, VA",
+      "score": 7.2,
+      "source": "Craigslist",
+      "seller": "Private seller",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per seller, not verified",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": true,
+      "total": 4700,
+      "note": "Same $4,700 price as December 28 and 29. One owner, no accident, timing belt and water pump at 90,000 miles and newer tires claimed; posted December 12. Cash or cashier's check only",
+      "inspect": "VIN report, belt receipt and its age, rust, AWD, oil leaks",
+      "why": "The strongest cash-price vehicle: a preferred model with a specific maintenance history.",
+      "target": 4200,
+      "life": "about 3 years (radar estimate)",
+      "risks": "21 years old; every claim is the seller's until a VIN report confirms it."
+    },
+    {
+      "id": "hl10w",
+      "label": "2010 Toyota Highlander SE AWD (white)",
+      "tier": 1,
+      "advertised": 7999,
+      "mileage": 181000,
+      "url": "https://www.craigslist.org/view/d/manassas-2010-toyota-highlander-se-awd/ey4c2F1noFo6VaNVmHHZYA",
+      "location": "Manassas, VA",
+      "score": null,
+      "source": "Craigslist",
+      "seller": "Best Auto of Manassas",
+      "status": "previously_observed",
+      "observed": "2026-12-29",
+      "title": "Clean per seller, not verified",
+      "heated": "Yes, per the ad",
+      "certification": "Not certified",
+      "provisional": false,
+      "vin": "5TDJK3EH1AS032775",
+      "note": "The page could not be opened today, so this is December 29 information. Unavailable to check, not sold. Same $7,999 price on December 28 and 29. Ad lists a sunroof defect, a replaced oil cooler line, control arms and brakes, plus a 90 day, 3,000 mile limited warranty",
+      "inspect": "Sunroof leak damage, AWD, transmission"
+    },
+    {
+      "id": "hl07h",
+      "label": "2007 Toyota Highlander Hybrid",
+      "tier": 2,
+      "total": 6000,
+      "mileage": 161500,
+      "url": "https://www.craigslist.org/view/d/alexandria-2007-toyota-highlander-hybrid/miLeA4V1HA65v5YQz8Nerw",
+      "location": "Alexandria, VA",
+      "score": 6.2,
+      "source": "Craigslist",
+      "seller": "Private seller",
+      "status": "verified_live",
+      "observed": "2026-12-30",
+      "title": "Clean per seller, not verified",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": true,
+      "note": "Same $6,000 price as December 29. Posted December 9. The ad lists front-wheel drive, no VIN and one sentence of description",
+      "inspect": "VIN report, hybrid battery health test, inverter cooling, leaks, rust"
+    },
+    {
+      "id": "crv09",
+      "label": "2009 Honda CR-V LX AWD",
+      "tier": 1,
+      "advertised": 8995,
+      "mileage": 127000,
+      "url": "https://www.abautoco.com/details/used-2009-honda-cr-v/133957147",
+      "location": "Alexandria, VA",
+      "score": null,
+      "source": "Dealer website",
+      "seller": "A & B Auto Finance",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Not stated",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "total": 9120,
+      "vin": "5J6RE48349L000975",
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. Page states a $125 Virginia processing fee; no price change since December 16",
+      "inspect": "A/C compressor, rear differential, rust"
+    },
+    {
+      "id": "crv06",
+      "label": "2006 Honda CR-V LX AWD",
+      "tier": 2,
+      "advertised": 5550,
+      "mileage": 134227,
+      "url": "https://www.craigslist.org/view/d/alexandria-2006-honda-cr-lx/mS86y7WRGtvG1DDX1MibpU",
+      "location": "Alexandria, VA",
+      "score": null,
+      "source": "Craigslist",
+      "seller": "A & B Auto",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Clean per dealer",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "total": 5675,
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. Price includes the $125 processing fee stated in the ad; new Virginia inspection and tires claimed",
+      "inspect": "VIN and CARFAX, A/C compressor, rear differential fluid, rust",
+      "why": "Lowest total among the well-kept crossovers, at a watchlist dealer.",
+      "target": 5200,
+      "life": "3 to 5 years (radar estimate)",
+      "risks": "20 years old; VIN not shown in the ad."
+    },
+    {
+      "id": "el04",
+      "label": "2004 Honda Element EX AWD",
+      "tier": 2,
+      "advertised": 6995,
+      "mileage": 121636,
+      "url": "https://www.abautoco.com/details/used-2004-honda-element/133956981",
+      "location": "Alexandria, VA",
+      "score": null,
+      "source": "Dealer website",
+      "seller": "A & B Auto Finance",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Not stated",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "vin": "5J6YH28674L005341",
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. Any processing fee would push it over the Tier 2 limit; no price change since December 16",
+      "inspect": "Rear trailing-arm rust, A/C"
+    },
+    {
+      "id": "hl11",
+      "label": "2011 Toyota Highlander V6 4WD",
+      "tier": 1,
+      "advertised": 7900,
+      "mileage": 167000,
+      "url": "https://www.craigslist.org/view/d/springfield-toyota-highlander-amazing/e67gZ494QfLjPz8csuB5NS",
+      "location": "Springfield, VA",
+      "score": null,
+      "source": "Craigslist",
+      "seller": "Private seller",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Clean per seller, not verified",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "total": 7900,
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. Headline price is $7,900 but the ad text says $8,900; one owner and no accidents claimed; ad says inspection is good through 12/27",
+      "inspect": "VIN report first, AWD, water pump, oil cooler lines"
+    },
+    {
+      "id": "xb13",
+      "label": "2013 Scion xB",
+      "tier": 3,
+      "advertised": 3500,
+      "mileage": 170700,
+      "url": "https://www.craigslist.org/view/d/washington-2013-toyota-scion-xb/gqo1s5ZGYPyp1E1yGBe3Fw",
+      "location": "Washington, DC",
+      "score": null,
+      "source": "Craigslist",
+      "seller": "Private seller",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Clean per seller, not verified",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "total": 3500,
+      "vin": "JTLZE4FE0DJ044569",
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. New battery and tires about three months ago, per seller",
+      "inspect": "VIN report, oil consumption, front suspension, bumper damage"
+    },
+    {
+      "id": "el06",
+      "label": "2006 Honda Element EX AWD",
+      "tier": 3,
+      "advertised": 4995,
+      "mileage": 182000,
+      "url": "https://www.craigslist.org/view/d/bowie-2006-honda-element-ex-sport-4x4/uNhTEP5iWVZxcgoQ58Nk34",
+      "location": "Bowie, MD",
+      "score": null,
+      "source": "Craigslist",
+      "seller": "Private seller",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Clean per seller, not verified",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "total": 4995,
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. Maryland inspected per seller; no price change since December 16",
+      "inspect": "Rear trailing-arm rust, inspection paperwork, VIN report"
+    },
+    {
+      "id": "rv12",
+      "label": "2012 Toyota RAV4 4WD",
+      "tier": 3,
+      "advertised": 4400,
+      "mileage": 151000,
+      "url": "https://www.craigslist.org/view/d/springfield-2012-toyota-rap4/7tdUnoiPGJ4n88CpCs36CJ",
+      "location": "Springfield, VA",
+      "score": null,
+      "source": "Craigslist",
+      "seller": "Private seller",
+      "status": "previously_observed",
+      "observed": "2026-12-28",
+      "title": "Clean per seller, not verified",
+      "heated": "Not stated",
+      "certification": "Not certified",
+      "provisional": false,
+      "total": 4400,
+      "note": "The page could not be opened on December 29 or today, so this is December 28 information. Unavailable to check, not sold. Relisted December 27, was $4,800. Priced near half of similar RAV4s, with no VIN shown, so treat it as unproven until the VIN report is clean",
+      "inspect": "VIN report and title in the seller's name before traveling"
     }
   ],
   "best5": [
     "hl12",
+    "crv15",
     "hl13",
     "hl09",
-    "crv14",
-    "hl07s"
+    "crv14"
+  ],
+  "contact_first": [
+    "hl12",
+    "crv15",
+    "hl13",
+    "hl09"
   ],
   "saturday": {
     "date": "2027-01-02",
-    "route": "Provisional. The full run will confirm the stops.",
+    "route": "Alexandria, Arlington, Chantilly, Sterling, then Herndon. Reach Sterling before 3 PM. Call first, holiday hours may differ. All five were opened today. If the seller of the 2015 CR-V in Chantilly is identified, see it in place of the 2009 Highlander V6 there.",
     "stops": [
       {
         "id": "hl13",
@@ -1253,29 +1620,208 @@
         "id": "hl12",
         "address": "23571 Pebble Run Pl, Sterling, VA 20166",
         "why": "Top ranked; Saturday hours were listed as 11 AM to 3 PM on December 28."
+      },
+      {
+        "id": "hl05",
+        "address": "Herndon, VA, seller sets the place",
+        "why": "Best cash-price option; go only with a clean VIN report."
       }
     ]
   },
-  "lease_note": "Lease research is still pending today.",
-  "leases": [],
+  "lease_note": "No offer or takeover is confirmed as qualifying. The 2026 Hyundai Kona SE at $239 with nothing due at signing is the closest lead, but its mileage allowance and DC eligibility are not stated. No takeover of the seven models was found within 75 miles on the pages that opened. Most advertised offers expire January 4, 2027.",
+  "leases": [
+    {
+      "label": "2026 Hyundai Kona SE",
+      "model": "Hyundai Kona",
+      "value": "$239/mo, 36 mo, $0 due at signing",
+      "detail": "Not confirmed as qualifying: mileage allowance and DC eligibility are not stated, and offers vary by region. Read from a December 29 copy of the CARFAX guide. Expires January 4, 2027.",
+      "url": "https://www.carfax.com/deals/cheapest-suv-lease-deals",
+      "monthly": 239,
+      "class": "lead",
+      "down": 0
+    },
+    {
+      "label": "2026 Mazda CX-30 2.5 S",
+      "model": "Mazda CX-30",
+      "value": "$241/mo, 36 mo, $2,999 due at signing",
+      "detail": "Needs cash up front, about $318 to $324 a month over the term. Mileage allowance not stated. Expires January 4, 2027.",
+      "url": "https://www.carfax.com/deals/cheapest-suv-lease-deals",
+      "monthly": 241,
+      "class": "near_miss",
+      "down": 2999
+    },
+    {
+      "label": "2027 Honda HR-V LX, national offer",
+      "model": "Honda HR-V",
+      "value": "$239/mo, 36 mo, $3,599 down",
+      "detail": "Same as December 29. Needs cash up front, about $332 to $339 a month over the term. Mileage allowance not stated. Expires January 4, 2027.",
+      "url": "https://www.kbb.com/best-cars/best-suv-lease-deals/",
+      "monthly": 239,
+      "class": "near_miss",
+      "down": 3599
+    },
+    {
+      "label": "2027 Honda HR-V LX, Arlington listing",
+      "model": "Honda HR-V",
+      "value": "$292/mo, 36 mo, $3,387 due at signing",
+      "detail": "Same as December 29. About $378 a month over the term. The amount due includes the first payment, which is counted once. Tax, title and other fees are extra. Mileage allowance not stated. Edmunds estimate through January 4, 2027.",
+      "url": "https://www.edmunds.com/honda-hr-v-lease-deals-washington-dc/",
+      "monthly": 292,
+      "class": "near_miss",
+      "down": 3387
+    },
+    {
+      "label": "2026 Subaru Crosstrek Premium",
+      "model": "Subaru Crosstrek",
+      "value": "$275/mo, 36 mo, $3,125 down",
+      "detail": "Needs cash up front, about $354 to $362 a month over the term. Mileage allowance not stated. Expires January 4, 2027.",
+      "url": "https://www.kbb.com/best-cars/best-suv-lease-deals/",
+      "monthly": 275,
+      "class": "near_miss",
+      "down": 3125
+    },
+    {
+      "label": "2026 Subaru Forester",
+      "model": "Subaru Forester",
+      "value": "$259/mo, 36 mo, $4,258 down",
+      "detail": "Needs cash up front, about $370 to $377 a month over the term. The same page also shows $279 with $4,278 down, so confirm. Mileage allowance not stated. Expires January 4, 2027.",
+      "url": "https://www.kbb.com/best-cars/best-suv-lease-deals/",
+      "monthly": 259,
+      "class": "near_miss",
+      "down": 4258
+    },
+    {
+      "label": "2026 Toyota Corolla Cross L",
+      "model": "Toyota Corolla Cross",
+      "value": "$269/mo, 36 mo, $3,999 down",
+      "detail": "Same as December 29. Needs cash up front, about $373 to $380 a month over the term. Mileage allowance not stated. Expires January 4, 2027.",
+      "url": "https://www.kbb.com/best-cars/best-suv-lease-deals-under-300/",
+      "monthly": 269,
+      "class": "near_miss",
+      "down": 3999
+    },
+    {
+      "label": "2027 Honda CR-V LX",
+      "model": "Honda CR-V",
+      "value": "$299/mo, 39 mo, $3,999 down",
+      "detail": "Same as December 29. Needs cash up front, about $394 to $402 a month over the term. Mileage allowance not stated. Expires January 4, 2027.",
+      "url": "https://www.kbb.com/best-cars/best-suv-lease-deals-under-300/",
+      "monthly": 299,
+      "class": "near_miss",
+      "down": 3999
+    }
+  ],
   "changes_lead": "Compared with the December 29 report. No price or mileage change was found.",
   "changes": [
     {
-      "label": "No longer available on CarGurus: 2012 RAV4 Base 4WD, Alexandria",
+      "label": "No longer on CarGurus: 2012 RAV4 Base 4WD, Alexandria",
       "value": "Was $9,095",
-      "detail": "Second in the December 29 Best 5. The listing did not load today. It is unavailable to check, not confirmed sold.",
+      "detail": "Second in the December 29 Best 5. Its record did not load in two tries today and it is missing from the searches. Unavailable to check, not confirmed sold.",
       "url": "https://www.cargurus.com/details/459383255",
       "section": "best-5"
+    },
+    {
+      "label": "New in the Best 5: 2015 Honda CR-V EX AWD, Chantilly",
+      "value": "$8,398",
+      "detail": "One owner and heated seats. It appears to have been listed since early November and was found by a wider search today.",
+      "url": "https://www.cargurus.com/details/463212197",
+      "section": "best-5"
+    },
+    {
+      "label": "Prices steady",
+      "value": "47 of 47 CarGurus records",
+      "detail": "Every other CarGurus vehicle from December 29 is still listed at the same total and mileage. The Herndon and Alexandria Craigslist Highlanders are also unchanged.",
+      "url": "https://github.com/AlphaLewis/ChatGPT/blob/main/vehicle-dashboard/reports/2026-12-30.md",
+      "section": "daily-changes"
+    },
+    {
+      "label": "Added to the radar",
+      "value": "9 vehicles",
+      "detail": "Three RAV4s, two CR-Vs and four Lexus RXs. Most were probably listed earlier; only the 2014 RAV4 Limited in Chantilly has a listing photo from this week.",
+      "url": "https://github.com/AlphaLewis/ChatGPT/blob/main/vehicle-dashboard/reports/2026-12-30.md",
+      "section": "daily-changes"
+    },
+    {
+      "label": "Could not be rechecked",
+      "value": "8 other vehicles",
+      "detail": "Both A & B Auto website cars and six Craigslist ads did not open. They are unavailable to check, not sold, and are unscored.",
+      "url": "https://github.com/AlphaLewis/ChatGPT/blob/main/vehicle-dashboard/reports/2026-12-30.md",
+      "section": "daily-changes"
+    },
+    {
+      "label": "Saturday plan",
+      "value": "January 2, 2027",
+      "detail": "Same five stops as December 29, all opened again today.",
+      "url": "https://github.com/AlphaLewis/ChatGPT/blob/main/vehicle-dashboard/reports/2026-12-30.md",
+      "section": "saturday-window"
+    }
+  ],
+  "rejected": [
+    {
+      "label": "2005 Toyota Highlander, Bowie, $2,900",
+      "reason": "Mileage conflict and replaced engine, found December 28; still in search results."
+    },
+    {
+      "label": "2008 Toyota Highlander Hybrid, Riverdale, $3,000",
+      "reason": "Rejected December 16 because it had stopped running; still in search results."
+    },
+    {
+      "label": "CarGurus listings in Woodbridge: Highlanders, Lexus RX and a 2011 Honda CR-V",
+      "reason": "The seller is not named and could be the blocked auction, so all are held."
+    },
+    {
+      "label": "2008 and 2006 Lexus RX, Lanham; 2007 Lexus RX, Manassas",
+      "reason": "CarGurus does not confirm that the shown price includes dealer fees. Not opened."
+    },
+    {
+      "label": "Opened today but not listed",
+      "reason": "Weaker mileage, age or ownership: 2011 RAV4 V6 with 262,673 miles, 2003 Highlander with 220,259, 2009 Highlanders in Waldorf and Laurel above 200,000, 2005 and 2006 Highlanders, 2004 RAV4, 2010 Scion xB with 204,801, 2015 CR-V LX with four owners, 2003, 2006 and 2009 CR-Vs with four or five owners, 2010 Lexus RX in Springfield with four owners, and 2007 RX 400h."
     }
   ],
   "coverage": [
     {
       "source": "CarGurus",
-      "result": "Highlander and RAV4 searches read and all December 29 records rechecked."
+      "result": "Searches run for all eight preferred models plus certified pre-owned, and 71 detail records requested; 70 opened. Dealer names are not returned, so most sellers are unconfirmed."
     },
     {
-      "source": "Everything else",
-      "result": "Craigslist, watchlist dealers, certified pre-owned and leases are pending in the full run."
+      "source": "Craigslist",
+      "result": "Two ads and one Highlander owner search opened live. Six other ads and the RAV4, Honda CR-V and Northern Virginia searches were blocked by an unanswered web access request. Two broader search pages were October copies, too old to use. Dealer ads were not searched. Newer ads may be missed. Claude in Chrome was not connected."
+    },
+    {
+      "source": "A & B Auto",
+      "result": "Website not opened, for the same access reason. The two website cars and the 2006 CR-V were not rechecked."
+    },
+    {
+      "source": "CarDeal",
+      "result": "Inventory read through iSeeCars. The 2013 Highlander is still $9,995. It also shows a 2011 RAV4 at $5,895 with 228,921 miles and a 2009 Venza AWD at $7,500 with 188,731 miles, both without fee details, so neither is listed."
+    },
+    {
+      "source": "Hankook Motors",
+      "result": "First of two CarGurus dealer pages read from a December 29 copy; no preferred model under $10,000."
+    },
+    {
+      "source": "Draft Auto, IAD Auto and Auto Finance Center",
+      "result": "One web search each found no readable inventory page. Not checked."
+    },
+    {
+      "source": "Dealer matching",
+      "result": "The sellers of the 2015 CR-V in Chantilly and the 2014 CR-V in Arlington were searched by VIN and not found."
+    },
+    {
+      "source": "Certified pre-owned",
+      "result": "One CarGurus search under $10,000 returned one vehicle, a 2015 Chevrolet Trax, not a preferred model."
+    },
+    {
+      "source": "Lease transfers",
+      "result": "Swapalease: the first Maryland and Virginia pages had none of the seven models, the Maryland Hyundai page was empty, and the first of four Subaru pages showed two Crosstrek leases, in New Jersey and California, both outside 75 miles. LeaseTrader pages opened without readable listings, except a 2025 Mazda CX-30 in Norfolk at $513, over the limit and too far away. Leasehackr was not read."
+    },
+    {
+      "source": "Lease programs",
+      "result": "Kelley Blue Book, CARFAX and Edmunds read. CarEdge and CarBuzz did not open, so the December 29 offers taken only from them are not repeated. No manufacturer offer page was opened."
+    },
+    {
+      "source": "History data",
+      "result": "AutoCheck summaries through CarGurus. No full CARFAX report was opened."
     }
   ]
 }
