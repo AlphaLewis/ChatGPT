@@ -38,7 +38,7 @@ Run from a clean clone of this repository. Python 3.9 or newer, no packages to i
 Set `"schema": 2` at the top level to use the full rules. Files without it are checked by the older rules only.
 
 - **Every vehicle** also needs `body`, `transmission`, `drivetrain`, `cargo` (High, Medium, Low, Unknown), `heated` (Yes, No, Unknown), `certification` and `title`. Write Unknown when a fact was not found. Optional: `fuel`, `crosscheck`, `target`, `otd`.
-- **`status`** is `verified_live`, `search_lead`, `archived` or `inaccessible`. A sold vehicle goes in the top-level `removed` list as `{"label", "evidence"}`.
+- **`status`** is `verified_live`, `search_lead`, `archived` or `inaccessible`. A vehicle dropped since the last publish, sold or rejected after opening, goes in the top-level `removed` list as `{"label", "evidence"}`. A later final report with fewer vehicles is refused unless `removed` accounts for them.
 - **`"approved": true`** marks a recommendation, at most three per tier. It needs a listing opened today, a score, a fee-inclusive `total`, `why`, `risks` and `inspect`. All others appear as supplementary leads.
 - **`best5`** may hold only approved vehicles, and must include an approved Tier 3 vehicle when there is one.
 - **Saturday stops** need a listing opened today, a named seller and an `address`, unless marked `"optional": true`.

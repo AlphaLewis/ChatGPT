@@ -61,6 +61,11 @@ class Publication(Base):
     def test_poorer_final_does_not_replace_richer_final(self):
         self.pub(find("final", 4)); self.assertEqual(self.pub(find("final", 1))["result"], "skipped")
 
+    def test_final_that_accounts_for_a_removed_car_is_published(self):
+        self.pub(find("final", 4))
+        f = find("final", 3, removed=[{"label": "2012 Toyota RAV4 3", "evidence": "Ad deleted by its author"}])
+        self.assertEqual(self.pub(f)["result"], "published"); self.assertIn("Ad deleted by its author", self.live(self.rp()))
+
     def test_republishing_the_same_findings_adds_no_commit(self):
         a = self.pub(find()); self.assertEqual(self.pub(find())["commit"], a["commit"])
 

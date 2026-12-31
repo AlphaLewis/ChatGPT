@@ -399,7 +399,7 @@ def publish(f, repo, sleep=time.sleep):
                 return {"result": "skipped", "reason": f"dashboard already shows {board['meta']['runDate']}"}
             report, live = build_report(f), show(repo, "HEAD", rp)
             page = write_board(html, build_board(f, board))
-            if live and live != report and (STAGE[f["stage"]], richness(report)) < (report_stage(live), richness(live)):
+            if live and live != report and (STAGE[f["stage"]], richness(report) + len(f.get("removed", []))) < (report_stage(live), richness(live)):
                 return {"result": "skipped", "reason": "the published report is richer or from a later stage"}
             data = json.dumps(f, indent=2, ensure_ascii=False) + "\n"
             for p, body in ((rp, report), (dp, page), (jp, data)):
