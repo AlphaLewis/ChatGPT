@@ -21,7 +21,11 @@ BLOCK = re.compile(r'(<script type="application/json" id="board-data">)(.*?)(</s
 STAGE = {"fallback": 0, "partial": 1, "final": 2}
 SCANNED = ("verified_live",)
 LISTING_STATUS = {"verified_live": "Verified live listing", "search_lead": "Preliminary search lead",
-                  "previously_observed": "Previously observed", "unverified": "Unverified"}
+                  "previously_observed": "Previously observed", "unverified": "Unverified",
+                  "archived": "Dated archived lead", "inaccessible": "Could not be opened today, not confirmed sold"}
+STATUS_V2 = ("verified_live", "search_lead", "archived", "inaccessible")
+UNNAMED = re.compile(r"not named|unknown|not confirmed", re.I)
+BRANDED = re.compile(r"\b(salvage|rebuilt|flood|total loss|junk)\b", re.I)
 
 
 class RadarError(Exception):
@@ -51,6 +55,68 @@ def upcoming_saturday(d):
 
 
 # ---------- validation ----------
+def check_v2(f, ids):
+    """Extra rules for findings that declare "schema": 2. Older findings files keep working without them."""
+    e, vs, subaru = [], f.get("vehicles", []), lambda v: "subaru" in v.get("label", "").lower()
+    for v in vs:
+        n = v.get("label", "?")
+        for k in ("body", "transmission", "drivetrain", "certification", "title"):
+            if v.get(k) in (None, ""):
+                e.append(f"{n}: missing {k}, write Unknown when it was not found")
+        if v.get("cargo") not in ("High", "Medium", "Low", "Unknown"):
+            e.append(f"{n}: cargo must be High, Medium, Low or Unknown")
+        if v.get("heated") not in ("Yes", "No", "Unknown"):
+            e.append(f"{n}: heated must be Yes, No or Unknown")
+        if v.get("status") not in STATUS_V2:
+            e.append(f"{n}: status must be one of {', '.join(STATUS_V2)}; sold vehicles belong in removed")
+        t = str(v.get("title", ""))
+        if BRANDED.search(t) and not re.search(r"\b(no|not|never|without)\b", t, re.I):
+            e.append(f"{n}: branded title is a hard exclusion")
+        if v.get("approved"):
+            if v.get("status") not in SCANNED or v.get("score") is None or not v.get("total"):
+                e.append(f"{n}: an approved pick needs a verified listing, a score and a fee-inclusive total")
+            for k in ("why", "risks", "inspect"):
+                if not v.get(k):
+                    e.append(f"{n}: an approved pick needs {k}")
+    ok = [v for v in vs if v.get("approved")]
+    for t in ("1", "2", "3"):
+        if sum(str(v.get("tier")) == t for v in ok) > CFG["max_approved_per_tier"]:
+            e.append(f"Tier {t} holds more than {CFG['max_approved_per_tier']} approved picks")
+    best = [ids[i] for i in f.get("best5", []) if i in ids]
+    e += [f"{v['label']}: Best 5 vehicles must be approved picks" for v in best if not v.get("approved")]
+    if any(str(v.get("tier")) == "3" for v in ok) and not any(str(v.get("tier")) == "3" for v in best):
+        e.append("Best 5 must include an approved Tier 3 vehicle when one exists")
+    stops = f.get("saturday", {}).get("stops", [])
+    for s in stops:
+        v = ids.get(s.get("id"))
+        if not v or s.get("optional"):
+            continue
+        if v.get("status") not in SCANNED:
+            e.append(f"{v['label']}: a fixed Saturday stop needs a listing verified today, or mark it optional")
+        if not s.get("address") or UNNAMED.search(str(v.get("seller"))):
+            e.append(f"{v['label']}: a fixed Saturday stop needs a named seller and an address, or mark it optional")
+    if sum(subaru(ids[s["id"]]) for s in stops if s.get("id") in ids) > 1:
+        e.append("Saturday plan holds more than one Subaru")
+    for l in f.get("leases", []):
+        n = f"lease {l.get('label')}"
+        if l.get("kind") not in ("takeover", "new"):
+            e.append(f"{n}: kind must be takeover or new")
+        if l.get("class") != "qualifying":
+            continue
+        need = [("dc_eligible is not confirmed", l.get("dc_eligible") is True),
+                ("effective monthly cost is missing", isinstance(l.get("effective"), (int, float))),
+                (f"it is not within {CFG['max_miles_lease']} miles", (9e9 if l.get("miles_away") is None else l["miles_away"]) <= CFG["max_miles_lease"])]
+        if l.get("kind") == "takeover":
+            lo, hi = CFG["takeover_months"]
+            need += [(f"months left must be {lo} to {hi}", lo <= (l.get("months") or 0) <= hi), ("factory warranty is not confirmed", l.get("warranty") is True),
+                     ("lessor approval is not confirmed", l.get("lessor_approved") is True)]
+        else:
+            need += [("effective cost is over the limit", (l.get("effective") or 9e9) <= CFG["max_lease_payment"]), ("the offer has expired or has no end date", str(l.get("expires") or "") >= f["date"])]
+        e += [f"{n}: {why}" for why, good in need if not good]
+    e += [f"removed {x.get('label', '?')}: needs a label and the evidence" for x in f.get("removed", []) if not (x.get("label") and x.get("evidence"))]
+    return e
+
+
 def check_findings(f):
     e = []
     try:
@@ -126,6 +192,10 @@ def check_findings(f):
             e.append(f"lease {l.get('label')}: does not meet the qualifying rules")
         if not str(l.get("url", "")).startswith("https://"):
             e.append(f"lease {l.get('label')}: url must be https")
+    if f.get("schema", 1) not in (1, 2):
+        e.append("schema must be 1 or 2")
+    if f.get("schema") == 2:
+        e += check_v2(f, ids)
     text = json.dumps(f, ensure_ascii=False)
     for p in CFG["private_patterns"]:
         if re.search(p, text, re.I):
@@ -141,9 +211,10 @@ def check_findings(f):
 def facts(v):
     fee = f"{money(v['advertised'])} + {money(v['total'] - v['advertised'])} fees" if v.get("total") and v.get("advertised") and v["total"] > v["advertised"] else ("" if v.get("total") else "mandatory fees not confirmed")
     s = f"Score {v['score']:.1f}{' (provisional)' if v.get('provisional') else ''}" if v.get("score") is not None else "Unscored"
-    return [x for x in (LISTING_STATUS[v["status"]] + ", observed " + long_date(v["observed"]), s, fee, f"{v['seller']}, {v['location']}",
+    spec = "; ".join(f"{k}: {v[x]}" for k, x in (("body", "body"), ("transmission", "transmission"), ("drivetrain", "drivetrain"), ("fuel", "fuel"), ("cargo fit", "cargo")) if v.get(x))
+    return [x for x in (LISTING_STATUS[v["status"]] + ", observed " + long_date(v["observed"]), s, fee, spec, f"{v['seller']}, {v['location']}",
             f"heated seats: {v.get('heated', 'Unknown')}", f"title: {v.get('title', 'Unknown')}", v.get("history"),
-            f"certification: {v.get('certification', 'Unknown')}", f"VIN {v['vin']}" if v.get("vin") else "VIN not provided", v.get("note"),
+            f"certification: {v.get('certification', 'Unknown')}", f"VIN {v['vin']}" if v.get("vin") else "VIN not provided", v.get("note"), f"source: {v['source']}" + (f", cross-checked with {v['crosscheck']}" if v.get("crosscheck") else ""),
             f"check: {v['inspect']}" if v.get("inspect") else None) if x]
 
 
@@ -152,7 +223,7 @@ def value(v):
 
 
 def order(vs):
-    return sorted(vs, key=lambda v: (-(v.get("score") or 0), v.get("total") or v["advertised"]))
+    return sorted(vs, key=lambda v: (not v.get("approved"), -(v.get("score") or 0), v.get("total") or v["advertised"]))
 
 
 LEASE_CLASS = {"qualifying": "Qualifying", "lead": "Lead, local quote needed", "near_miss": "Near miss"}
@@ -176,10 +247,14 @@ def build_board(f, old):
         return {"label": prefix + v["label"], "value": value(v), "detail": "; ".join(facts(v)) + ".", "url": v["url"]}
 
     empty = f.get("empty_reason", "No listing cleared the checks today.")
+    v2 = f.get("schema") == 2
     for t, sid in (("1", "tier-1"), ("2", "tier-2"), ("3", "tier-3")):
         tv = order([v for v in vs if str(v["tier"]) == t])
-        rows = [row(v) for v in tv]
+        ok = [v for v in tv if v.get("approved")]
+        rows = [row(v, "" if not v2 else "Approved: " if v.get("approved") else "Lead: ") for v in tv]
         lead = (f"{len(tv)} listings, {sum(v.get('score') is not None for v in tv)} scored. " + "; ".join(f"{v['label']} {value(v)}" for v in tv[:3])) if tv else empty
+        if v2 and tv:
+            lead = (f"{len(ok)} approved: " + "; ".join(f"{v['label']} {value(v)}" for v in ok) if ok else "0 approved") + f". {len(tv) - len(ok)} supplementary leads, not recommendations."
         if t == "3":
             ls = f.get("leases", [])
             q = sum(l["class"] == "qualifying" for l in ls)
@@ -191,7 +266,7 @@ def build_board(f, old):
     sat = f.get("saturday", {})
     sd = sat.get("date") or upcoming_saturday(d)
     sec("saturday-window", f"{long_date(sd)}: " + (sat.get("route") or "no verified stops."),
-        [{"label": f"Stop {n}. {ids[s['id']]['label']}", "value": value(ids[s["id"]]), "detail": f"{ids[s['id']]['seller']}, {s.get('address') or ids[s['id']]['location']}; {s['why']}", "url": ids[s["id"]]["url"]} for n, s in enumerate(sat.get("stops", []), 1)])
+        [{"label": f"{'Optional stop' if s.get('optional') else 'Stop'} {n}. {ids[s['id']]['label']}", "value": value(ids[s["id"]]), "detail": f"{ids[s['id']]['seller']}, {s.get('address') or ids[s['id']]['location']}; {s['why']}", "url": ids[s["id"]]["url"]} for n, s in enumerate(sat.get("stops", []), 1)])
     ch = f.get("changes", [])
     sec("daily-changes", f.get("changes_lead", f"{len(ch)} items." if ch else "No confirmed changes."), [{k: c[k] for k in ("label", "value", "detail", "url")} for c in ch])
     b["meta"].update(runDate=d, asOf=f"{long_date(d)}. " + {"final": "Full scan", "partial": "Partial scan, more research pending", "fallback": "Status report, scan not completed"}[f["stage"]], sourceLabel=f.get("source_label", ""))
@@ -240,13 +315,22 @@ def build_report(f):
     for t, name in (("1", "Most Desirable"), ("2", "Most Practical"), ("3", "Most Affordable")):
         o += [f"## {t}. Tier {t}: {name}", ""]
         tv = order([v for v in vs if str(v["tier"]) == t])
+        if f.get("schema") == 2 and tv:
+            ok = [v for v in tv if v.get("approved")]
+            tv = [v for v in tv if not v.get("approved")]
+            o += ["### Approved picks", ""]
+            for v in ok:
+                o += [f"- **[{v['label']}]({v['url']})**, {value(v)}. {'; '.join(facts(v))}. Why: {v['why']} Biggest risk: {v['risks']} Negotiation target: {money(v['target']) if v.get('target') else 'not set'}. Out-the-door estimate: {money(v['otd']) if v.get('otd') else 'not enough data'}."]
+            o += ([] if ok else ["None cleared today. The list is not padded."]) + ["", "### Supplementary leads, not recommendations", ""]
+            if not tv:
+                o.append("None.")
+        elif not tv:
+            o.append(f.get("empty_reason", "No listing cleared the checks today."))
         if tv:
             o += ["| Vehicle | Price | Miles | Score | Status | Seller | Details |", "|---|---:|---:|---:|---|---|---|"]
             for v in tv:
                 sc = "Unscored" if v.get("score") is None else f"{v['score']:.1f}" + (" provisional" if v.get("provisional") else "")
                 o.append(f"| [{cell(v['label'])}]({v['url']}) | {money(v.get('total') or v['advertised'])}{'' if v.get('total') else ' + fees'} | {v['mileage']:,} | {sc} | {LISTING_STATUS[v['status']]} | {cell(v['seller'])}, {cell(v['location'])} | {cell('; '.join(facts(v)[2:]))} |")
-        else:
-            o.append(f.get("empty_reason", "No listing cleared the checks today."))
         o.append("")
         if t == "3":
             o += ["### Tier 4: Lease Takeovers and New Lease Specials", "", f.get("lease_note", "Lease research not completed."), ""]
@@ -261,10 +345,12 @@ def build_report(f):
     o += ["", "## 5. Saturday Window Shop", "", f"{long_date(sat.get('date') or upcoming_saturday(d))}. {sat.get('route') or 'No verified stops.'}", ""]
     for n, s in enumerate(sat.get("stops", []), 1):
         v = ids[s["id"]]
-        o.append(f"{n}. [{v['label']}]({v['url']}), {value(v)}. {v['seller']}, {s.get('address') or v['location']}. Why: {s['why']} Inspect: {v.get('inspect', '')}")
+        o.append(f"{n}. {'Optional, only if the seller confirms: ' if s.get('optional') else ''}[{v['label']}]({v['url']}), {value(v)}. {v['seller']}, {s.get('address') or v['location']}. Why: {s['why']} Inspect: {v.get('inspect', '')}")
     o += ["", "## 6. Daily Changes", ""] + ([f"- **{c['label']}**: {c['value']}. {c['detail']}" for c in f.get("changes", [])] or ["No confirmed changes."])
     if f.get("contact_first"):
         o += ["", "Consider contacting first: " + ", ".join(ids[i]["label"] for i in f["contact_first"]) + "."]
+    if f.get("removed"):
+        o += ["", "### Sold or removed", ""] + [f"- {x['label']}: {x['evidence']}" for x in f["removed"]]
     if f.get("rejected"):
         o += ["", "### Rejected today", ""] + [f"- {r['label']}: {r['reason']}" for r in f["rejected"]]
     o += ["", "## 7. Research coverage and verification limitations", ""] + [f"- {c['source']}: {c['result']}" for c in f.get("coverage", [])]
@@ -388,8 +474,11 @@ def email(repo, d):
     tail = f"Dashboard: {CFG['dashboard_url']}\nReport: {CFG['report_url_base']}{d}.md"
     parts = ["Good morning,", "\n\n".join(["Strongest verified vehicles today:"] + top) if top else "No vehicle cleared the ranking today."]
     if v["stage"] == "partial":
-        parts.append("This is a partial scan.")
-    room = 175 - len(" ".join(parts + [tail]).split())
+        n = next((m["value"] for m in v["board"]["metrics"] if m["label"] == "Verified live today"), "0")
+        why = "" if top else " " + " ".join(re.sub(r"^0 cleared\. ", "", s["best-5"]["lead"]).split()[:35])
+        parts.append(f"This is a partial scan. Individual listings opened: {n}.{why}")
+    last = "Confirm price, title and availability with the seller, and get an independent inspection before paying anything."
+    room = 175 - len(" ".join(parts + [last, tail]).split())
     ch = []
     for r in [r for r in s["daily-changes"]["rows"]]:
         line = f"{r['label']}: {r['value']}."
@@ -399,7 +488,7 @@ def email(repo, d):
         room -= len(line.split())
     if ch:
         parts.append("What changed:\n" + "\n".join(ch))
-    parts += ["Confirm price, title and availability before traveling.", tail]
+    parts += [last, tail]
     body = "\n\n".join(parts)
     if len(body.split()) > 180:
         raise RadarError("email is over 180 words")

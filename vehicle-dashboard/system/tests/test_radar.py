@@ -112,6 +112,66 @@ class Rules(unittest.TestCase):
         self.assertTrue(radar.read_board(radar.write_board(PAGE, radar.build_board(f, BOARD))))
 
 
+SPEC = {"body": "SUV", "transmission": "Automatic", "drivetrain": "AWD", "cargo": "High", "heated": "Unknown", "certification": "Not certified", "title": "Clean per AutoCheck"}
+PICK = {"approved": True, "why": "w", "risks": "r", "inspect": "i"}
+TAKEOVER = {"label": "x", "kind": "takeover", "model": "Hyundai Kona", "class": "qualifying", "monthly": 300, "down": 0, "miles_per_month": 1000, "months": 18, "miles_away": 20,
+            "warranty": True, "lessor_approved": True, "dc_eligible": True, "effective": 310, "url": "https://x", "value": "$300", "detail": "d"}
+NEW = {**TAKEOVER, "kind": "new", "months": 36, "expires": D}
+
+
+def find2(**k):
+    f = find("final", 3, schema=2)
+    for v in f["vehicles"]: v.update(SPEC)
+    f["vehicles"][0].update(PICK); f.update(k)
+    return f
+
+
+class SchemaTwo(unittest.TestCase):
+    def fails(self, text, f):
+        with self.assertRaisesRegex(radar.RadarError, text): radar.check_findings(f)
+    def car0(self, text, **k):
+        f = find2(); f["vehicles"][0].update(k); self.fails(text, f)
+    def test_valid_and_approved_come_first(self):
+        f = find2(); f["vehicles"][1]["score"] = 9.5
+        b = radar.build_board(f, BOARD); rows = b["sections"][0]["rows"]
+        self.assertEqual(rows[0]["label"], "Approved: 2012 Toyota RAV4 0"); self.assertTrue(rows[1]["label"].startswith("Lead: "))
+        rep = radar.build_report(f)
+        self.assertLess(rep.index("### Approved picks"), rep.index("### Supplementary leads")); self.assertIn("transmission: Automatic", rep)
+    def test_empty_tiers_and_no_approved(self):
+        f = find2(best5=[]); f["vehicles"][0]["approved"] = False
+        self.assertIn("None cleared today", radar.build_report(f)); self.assertIn("0 approved", radar.build_board(f, BOARD)["sections"][0]["lead"])
+    def test_required_fields(self):
+        for k in ("body", "transmission", "drivetrain", "certification"): self.car0("missing " + k, **{k: ""})
+        self.car0("cargo must", cargo="Big"); self.car0("heated must", heated="Not listed"); self.car0("approved pick needs why", why="")
+    def test_status_and_title(self):
+        self.car0("sold vehicles belong", status="previously_observed"); self.car0("branded title", title="Rebuilt")
+        f = find2(); f["vehicles"][0]["title"] = "Clean, no salvage or flood record"; radar.check_findings(f)
+    def test_three_approved_per_tier(self):
+        f = find2(); f["vehicles"].append(car("3", **SPEC))
+        for v in f["vehicles"]: v.update(PICK)
+        self.fails("more than 3 approved", f)
+    def test_best5_rules(self):
+        self.fails("must be approved picks", find2(best5=["1"]))
+        f = find2(); f["vehicles"][1].update(PICK, tier=3, advertised=4000, total=4500); self.fails("approved Tier 3", f)
+    def test_saturday_rules(self):
+        stop = {"id": "0", "why": "w", "address": "1 Main St"}
+        radar.check_findings(find2(saturday={"stops": [stop]}))
+        self.fails("named seller and an address", find2(saturday={"stops": [{"id": "0", "why": "w"}]}))
+        f = find2(saturday={"stops": [{**stop, "id": "1"}]}); f["vehicles"][1].update(status="inaccessible", score=None); self.fails("verified today", f)
+        f["saturday"]["stops"][0]["optional"] = True; self.assertIn("Optional stop", radar.build_board(f, BOARD)["sections"][4]["rows"][0]["label"])
+        f = find2(saturday={"stops": [stop, {**stop, "id": "1"}]})
+        for v in f["vehicles"][:2]: v["label"] = "2012 Subaru Forester " + v["id"]
+        self.fails("Saturday plan holds more than one Subaru", f)
+    def test_leases(self):
+        for l in (TAKEOVER, NEW): radar.check_findings(find2(leases=[l]))
+        for l, k, text in ((TAKEOVER, {"months": 30}, "months left"), (TAKEOVER, {"warranty": None}, "warranty"), (TAKEOVER, {"lessor_approved": False}, "lessor"), (TAKEOVER, {"miles_away": 90}, "within 75"),
+                           (TAKEOVER, {"miles_away": None}, "within 75"), (TAKEOVER, {"dc_eligible": None}, "dc_eligible"), (NEW, {"effective": 420}, "over the limit"), (NEW, {"expires": "2030-01-01"}, "expired"), (NEW, {"expires": None}, "expired")):
+            self.fails(text, find2(leases=[{**l, **k}]))
+        radar.check_findings(find2(leases=[{**NEW, "class": "near_miss", "effective": 420}]))
+    def test_removed_needs_evidence(self):
+        self.fails("evidence", find2(removed=[{"label": "x"}])); self.assertIn("### Sold or removed", radar.build_report(find2(removed=[{"label": "x", "evidence": "dealer page says sold"}])))
+
+
 class SafetyNet(Base):
     at = lambda self, h, m: dt.datetime(2030, 1, 7, h, m, tzinfo=ZoneInfo("America/New_York"))
     def test_waits_then_publishes_then_yields(self):
@@ -124,7 +184,10 @@ class SafetyNet(Base):
         radar.fallback(self.a, self.at(6, 50)); self.assertEqual(radar.email(self.b, D)["kind"], "delayed")
         ch = [{"label": "Price cut on a vehicle " + str(i), "value": "$9,000 to $8,000", "detail": "d", "url": "https://x", "section": "tier-1", "meaningful": True} for i in range(20)]
         self.pub(find(n=5, best5=["0", "1", "2"], changes=ch)); m = radar.email(self.b, D)
-        self.assertEqual(m["kind"], "briefing"); self.assertLessEqual(len(m["body"].split()), 180)
+        self.assertEqual(m["kind"], "briefing"); self.assertLessEqual(len(m["body"].split()), 180); self.assertIn("independent inspection", m["body"])
+    def test_partial_email_says_what_was_checked_and_why(self):
+        self.pub(find("partial", 2, best5=[], empty_reason="Sellers were not named.")); b = radar.email(self.b, D)["body"]
+        self.assertIn("listings opened: 2", b); self.assertIn("Sellers were not named.", b)
 
 
 if __name__ == "__main__":
