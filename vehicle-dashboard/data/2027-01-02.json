@@ -2,7 +2,7 @@
   "schema": 2,
   "date": "2027-01-02",
   "stage": "final",
-  "source_label": "CarGurus, Craigslist, AutoTrader, OfferUp and dealer website",
+  "source_label": "CarGurus, Craigslist, AutoTrader, OfferUp, Facebook Marketplace and dealer websites",
   "comparison_available": true,
   "vehicles": [
     {
@@ -331,14 +331,13 @@
       "certification": "Not certified",
       "provisional": true,
       "inspect": "VVT-i oil line recall work, water pump, AWD",
-      "note": "Same total and mileage as January 1",
+      "note": "Same total and mileage as January 1. Approved earlier today, now a lead, because a cheaper 4WD RAV4 with fewer miles took its Tier 2 place",
       "advertised": 5999,
       "body": "SUV / Crossover",
       "transmission": "Automatic",
       "drivetrain": "Four-Wheel Drive",
       "fuel": "Gasoline",
       "cargo": "High",
-      "approved": true,
       "why": "V6 and AWD RAV4 with two owners, $202 under the tier limit.",
       "risks": "Seller is not named, 170,000 miles, and the V6 oil line recall work must be proven.",
       "target": 6300,
@@ -635,7 +634,7 @@
       "certification": "Not certified",
       "provisional": true,
       "inspect": "Water pump, AWD coupling, suspension",
-      "note": "Same total and mileage as January 1. Likely at Cedars Cars: AutoTrader shows the same price, mileage and city; not matched by VIN",
+      "note": "Likely at Cedars Cars: AutoTrader shows the same price, mileage and city today; not matched by VIN",
       "advertised": 8495,
       "body": "SUV / Crossover",
       "transmission": "4-Speed Automatic Overdrive",
@@ -1798,21 +1797,21 @@
       "url": "https://www.cargurus.com/details/468307505",
       "vin": "5J6RE4H76BL122861",
       "location": "Germantown, MD",
-      "miles_away": 14,
-      "score": 7.6,
+      "miles_away": 26,
+      "score": 7.8,
       "source": "CarGurus",
-      "seller": "Dealer not named by CarGurus",
+      "seller": "Direct Auto Access, 12429 Middlebrook Rd, Germantown, MD 20874",
       "status": "verified_live",
       "observed": "2027-01-02",
       "title": "Clean per AutoCheck",
       "history": "1 owner, no accidents reported (AutoCheck via CarGurus)",
       "heated": "Yes",
       "certification": "Not certified",
-      "provisional": true,
-      "note": "New on CarGurus since January 1. $800 processing fee included",
+      "provisional": false,
+      "note": "New since January 1. Seller matched by VIN on AutoTrader, which shows the same $7,995 total and mileage today. $800 processing fee included",
       "inspect": "A/C compressor, rear differential fluid, oil use, VTC actuator rattle at cold start, rust",
       "why": "One owner, heated seats, AWD and a conventional automatic, with $2,005 left under the tier limit.",
-      "risks": "176,000 miles, and the seller is not named.",
+      "risks": "176,000 miles and only a marketplace history summary so far. Tier 1 already has three stronger picks.",
       "target": 7500,
       "life": "about 4 years (radar estimate)",
       "body": "SUV / Crossover",
@@ -2266,6 +2265,195 @@
       "provisional": true,
       "score": 7.0,
       "vin": "5Y2SP678X9Z462917"
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "rv08n",
+      "label": "2008 Toyota RAV4 4WD (Maryland City, private)",
+      "tier": 2,
+      "total": 5749,
+      "mileage": 135500,
+      "url": "https://offerup.com/item/detail/7a52c89b-e499-312c-9c05-144c2e5dbe74",
+      "source": "OfferUp",
+      "location": "Maryland City, MD",
+      "vin": "JTMBD33V386060031",
+      "drivetrain": "4WD",
+      "heated": "Unknown",
+      "title": "Clean per seller and VinAudit summary",
+      "history": "No salvage record and no accidents reported (VinAudit summary); owners not shown",
+      "score": 7.5,
+      "approved": true,
+      "why": "A preferred model with 4WD, 135,500 miles and a VIN to check, $1,251 under the tier limit.",
+      "risks": "Private sale, so this is provisional. The page shows no posting date, CARFAX has no page for this VIN, and the Maryland inspection is only claimed.",
+      "inspect": "Title in the seller's name, full history report, inspection paper and date, oil use, AWD, rust",
+      "target": 5300,
+      "life": "about 3 to 4 years (radar estimate)",
+      "note": "Opened today. The page shows $5,749, reduced from $7,299",
+      "advertised": 5749
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "crv16",
+      "label": "2016 Honda CR-V 4WD (Springfield, private)",
+      "tier": 1,
+      "total": 9000,
+      "mileage": 116000,
+      "url": "https://www.craigslist.org/view/d/springfield-2016-honda-cr-low/ifGCTBWjArtzjjduSPCWqx",
+      "source": "Craigslist",
+      "location": "Springfield, VA",
+      "drivetrain": "4WD",
+      "heated": "Unknown",
+      "title": "Clean per seller, not verified",
+      "history": "No report and no VIN in the ad",
+      "score": 7.5,
+      "inspect": "VIN report, title in the seller's name, CVT fluid and behavior, AWD, oil use",
+      "note": "Ad opened today, posted 7 days ago. The newest CR-V on the list with the lowest miles for its year, but it has a CVT and gives no VIN",
+      "advertised": 9000
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "rv07c",
+      "label": "2007 Toyota RAV4 Limited FWD (Columbia, private)",
+      "tier": 1,
+      "total": 7500,
+      "mileage": 129000,
+      "url": "https://www.craigslist.org/view/d/columbia-toyota-rav-limited-extra-clean/qvZNgA9Quoy4K6psfBXB6b",
+      "source": "Craigslist",
+      "location": "Columbia, MD",
+      "vin": "JTMZD31V275065551",
+      "drivetrain": "FWD",
+      "heated": "Unknown",
+      "title": "Clean per seller, not verified",
+      "history": "No report opened; CARFAX has no page for this VIN",
+      "score": 7.1,
+      "inspect": "Full history report, oil use, water pump, rust",
+      "note": "Ad opened today, posted 2 days ago. Price or best offer. New front tires claimed",
+      "advertised": 7500
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "rv12b",
+      "label": "2012 Toyota RAV4 FWD (Bowie, private)",
+      "tier": 1,
+      "total": 8300,
+      "mileage": 119000,
+      "url": "https://offerup.com/item/detail/fec439ce-6f8d-3f55-ac72-8b12f46d2e39",
+      "source": "OfferUp",
+      "location": "Bowie, MD",
+      "drivetrain": "FWD",
+      "heated": "Unknown",
+      "title": "Clean per seller, not verified",
+      "history": "No report and no VIN on the page",
+      "score": 7.1,
+      "inspect": "VIN report, title in the seller's name, water pump, oil leaks",
+      "note": "Opened today. The description says no major issues, so ask what the minor ones are. No posting date shown",
+      "advertised": 8300
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "rx10a",
+      "label": "2010 Lexus RX 350 AWD (Alexandria, private)",
+      "tier": 1,
+      "total": 7500,
+      "mileage": 161000,
+      "url": "https://www.craigslist.org/view/d/alexandria-title-2010-lexus-rx-350-awd/32iYhmgdwdj2C91gFqXNPD",
+      "source": "Craigslist",
+      "location": "Alexandria, VA",
+      "drivetrain": "AWD",
+      "heated": "Yes",
+      "title": "Clean per seller, not verified",
+      "history": "No report and no VIN in the ad",
+      "score": 6.8,
+      "inspect": "Headlight fault, VIN report, oil cooler lines, water pump, AWD, which wheels are driven",
+      "note": "Ad opened today, posted 2 days ago. The seller says the headlights work intermittently and need diagnosis. The details box says rear-wheel drive, which conflicts with AWD in the text",
+      "advertised": 7500
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "rv11f",
+      "label": "2011 Toyota RAV4 FWD (Alexandria, Facebook)",
+      "tier": 2,
+      "total": 6800,
+      "mileage": 142000,
+      "url": "https://www.facebook.com/marketplace/item/2949919585384600/",
+      "source": "Facebook Marketplace",
+      "location": "Alexandria, VA",
+      "drivetrain": "FWD",
+      "heated": "Unknown",
+      "title": "Clean per seller, not verified",
+      "history": "2 owners per the seller; no report and no VIN read",
+      "score": 7.0,
+      "inspect": "VIN report, title in the seller's name, water pump, rust",
+      "note": "Opened today, listed 5 weeks ago. The title says Limited and the description says Sport",
+      "advertised": 6800
+    },
+    {
+      "body": "SUV / Crossover",
+      "transmission": "Automatic",
+      "cargo": "High",
+      "certification": "Not certified",
+      "status": "verified_live",
+      "observed": "2027-01-02",
+      "seller": "Private seller",
+      "provisional": true,
+      "id": "rv10f",
+      "label": "2010 Toyota RAV4 Limited V6 4WD (Washington, Facebook)",
+      "tier": 2,
+      "total": 6000,
+      "mileage": 189900,
+      "url": "https://www.facebook.com/marketplace/item/1215480404238319/",
+      "source": "Facebook Marketplace",
+      "location": "Washington, DC",
+      "drivetrain": "4WD",
+      "heated": "Unknown",
+      "title": "Not stated",
+      "history": "No report and no VIN read",
+      "score": 6.8,
+      "inspect": "VIN report and title first, V6 oil line recall work, water pump, AWD, rust",
+      "note": "Opened today, listed 2 days ago. $6,500 with a Maryland inspection",
+      "advertised": 6000
     }
   ],
   "rejected": [
@@ -2308,6 +2496,30 @@
     {
       "label": "2009 Honda CR-V EX-L, Hollywood, $5,790",
       "reason": "Opened today. The dealer now calls it an as is handyman special, gives two mileages, 154,000 and 148,254, and CARFAX showed an accident on January 1."
+    },
+    {
+      "label": "2013 Toyota RAV4 LE, Arlington, $9,000, private",
+      "reason": "Opened today. The ad discloses a theft recovery, an accident with about $7,000 in damage and brake shudder."
+    },
+    {
+      "label": "2013 Lexus RX 350, Dumfries, $9,499",
+      "reason": "Opened today. A $1,499 fee takes it over $10,000, and an accident is reported."
+    },
+    {
+      "label": "2011 Honda CR-V EX-L, Fredericksburg, $3,988",
+      "reason": "Opened today. Rebuilt or branded title, plus a $1,497 fee."
+    },
+    {
+      "label": "2006 Toyota Highlander 2WD V6, Stafford, $9,894",
+      "reason": "Opened today. AutoCheck shows an accident or damage, and the price is high for a 2006 with front-wheel drive."
+    },
+    {
+      "label": "2012 RAV4, Hillcrest Heights, $4,500; 2009 RAV4, Suitland, $4,000",
+      "reason": "Opened today on OfferUp. Both are from one seller with many cheap cars, and neither shows a VIN or a posting date."
+    },
+    {
+      "label": "2011 Toyota RAV4 V6, Alexandria, $5,895, CarDeal",
+      "reason": "Opened today on Facebook. One owner claimed and the fee is included, but 229,000 miles."
     }
   ],
   "removed": [
@@ -2316,8 +2528,8 @@
       "evidence": "Opened January 2, 2027. Still for sale, but the ad says handyman special and gives two mileages, so it is rejected, not sold."
     }
   ],
-  "summary": "77 vehicles listed, every one opened today: 61 on CarGurus and 16 on other sites. No seller has been contacted, so availability is unconfirmed.",
-  "day_rule": "Full scan published. A browser pass is still running and may add to it.",
+  "summary": "84 vehicles listed, every one opened today: 61 on CarGurus and 23 on other sites. No seller has been contacted, so availability is unconfirmed.",
+  "day_rule": "Full scan and browser pass published. Call before visiting, because it is the holiday weekend.",
   "best5": [
     "hl12",
     "hl13",
@@ -2362,13 +2574,13 @@
       }
     ]
   },
-  "lease_note": "No offer or takeover is confirmed as qualifying. Lease offers below are from December 31 and were not rechecked in this version; most expire January 4, 2027.",
+  "lease_note": "No offer or takeover is confirmed as qualifying. The Kona SE is still the closest lead. Most offers expire January 4, 2027, and DC eligibility is not stated on any of them.",
   "leases": [
     {
       "label": "2027 Hyundai Kona SE",
       "model": "Hyundai Kona",
       "value": "$259/mo, 36 mo, $0 due",
-      "detail": "Closest lead. 10,000 miles a year, about 833 a month. DC eligibility is not stated and offers vary by region, so it is not confirmed as qualifying. Taxes and fees not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Closest lead. 10,000 miles a year, about 833 a month. DC eligibility is not stated and offers vary by region, so it is not confirmed as qualifying. Taxes and fees not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 259,
       "class": "lead",
@@ -2401,7 +2613,7 @@
       "label": "2026 Mazda CX-30 2.5 S",
       "model": "Mazda CX-30",
       "value": "$241/mo, 36 mo, $2,999 due",
-      "detail": "Needs cash up front, about $318 to $324 a month over the term, depending on whether the amount due includes the first payment. Mileage allowance not stated. Region not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Needs cash up front, about $318 to $324 a month over the term, depending on whether the amount due includes the first payment. Mileage allowance not stated. Region not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 241,
       "class": "near_miss",
@@ -2412,7 +2624,7 @@
       "label": "2027 Honda HR-V LX",
       "model": "Honda HR-V",
       "value": "$239/mo, 36 mo, $3,599 due",
-      "detail": "Needs cash up front, about $332 to $339 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Needs cash up front, about $332 to $339 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 239,
       "class": "near_miss",
@@ -2423,7 +2635,7 @@
       "label": "2027 Subaru Crosstrek Base",
       "model": "Subaru Crosstrek",
       "value": "$265/mo, 36 mo, $3,264 due",
-      "detail": "Needs cash up front, about $348 to $356 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Needs cash up front, about $348 to $356 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 265,
       "class": "near_miss",
@@ -2434,7 +2646,7 @@
       "label": "2026 Subaru Forester Base",
       "model": "Subaru Forester",
       "value": "$259/mo, 36 mo, $4,258 due",
-      "detail": "Needs cash up front, about $370 to $377 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Needs cash up front, about $370 to $377 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 259,
       "class": "near_miss",
@@ -2445,7 +2657,7 @@
       "label": "2027 Toyota Corolla Cross L, with cash due",
       "model": "Toyota Corolla Cross",
       "value": "$259/mo, 39 mo, $3,999 due",
-      "detail": "Needs cash up front, about $355 to $362 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Needs cash up front, about $355 to $362 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 259,
       "class": "near_miss",
@@ -2456,15 +2668,26 @@
       "label": "2027 Honda CR-V LX",
       "model": "Honda CR-V",
       "value": "$289/mo, 39 mo, $3,999 due",
-      "detail": "Needs cash up front, about $384 to $392 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Carried from December 31, not rechecked since.",
+      "detail": "Needs cash up front, about $384 to $392 a month over the term, depending on whether the amount due includes the first payment. 10,000 miles a year. Region not stated. Expires January 4, 2027. Checked again January 2 on a copy of the page saved January 1, same figures.",
       "url": "https://autofinder.com/deals/lease/best/suv-under-400",
       "monthly": 289,
       "class": "near_miss",
       "down": 3999,
       "kind": "new"
+    },
+    {
+      "label": "2025 Subaru Crosstrek Sport takeover, New Hampshire",
+      "model": "Subaru Crosstrek",
+      "value": "$324.54/mo, 27 months left, $0 down",
+      "detail": "The only takeover of the seven models under $400 a month that LeaseTrader showed, but it is far beyond 75 miles and over 24 months. Not a candidate.",
+      "url": "https://www.leasetrader.com/search-results?makelist=Subaru",
+      "monthly": 324.54,
+      "class": "near_miss",
+      "down": 0,
+      "kind": "takeover"
     }
   ],
-  "changes_lead": "Compared with January 1: one confirmed price drop, one car added and one dropped.",
+  "changes_lead": "Compared with January 1: one confirmed price drop, eight cars added and one dropped.",
   "changes": [
     {
       "label": "Price drop: 2011 Toyota RAV4 4WD, Stafford",
@@ -2475,10 +2698,34 @@
       "meaningful": true
     },
     {
+      "label": "Added: 2008 Toyota RAV4 4WD, Maryland City",
+      "value": "$5,749, 135,500 mi",
+      "detail": "New Tier 2 pick, private sale, provisional. VinAudit summary shows no salvage record or accident.",
+      "url": "https://offerup.com/item/detail/7a52c89b-e499-312c-9c05-144c2e5dbe74",
+      "section": "tier-2",
+      "meaningful": false
+    },
+    {
       "label": "Added: 2011 Honda CR-V EX-L AWD, Germantown",
       "value": "$7,995, 176,249 mi",
-      "detail": "One owner and heated seats. Newly listed January 1.",
+      "detail": "One owner and heated seats. Seller now identified by VIN as Direct Auto Access.",
       "url": "https://www.cargurus.com/details/468307505",
+      "section": "daily-changes",
+      "meaningful": false
+    },
+    {
+      "label": "Added: 2016 Honda CR-V 4WD, Springfield",
+      "value": "$9,000, 116,000 mi",
+      "detail": "Private sale with no VIN in the ad, so it is a lead only.",
+      "url": "https://www.craigslist.org/view/d/springfield-2016-honda-cr-low/ifGCTBWjArtzjjduSPCWqx",
+      "section": "daily-changes",
+      "meaningful": false
+    },
+    {
+      "label": "Added: five more private leads",
+      "value": "Two RAV4s in Tier 1, one RX 350, two RAV4s in Tier 2",
+      "detail": "Columbia, Bowie, Alexandria and Washington. Each ad was opened today, and none has a history report.",
+      "url": "https://www.craigslist.org/view/d/columbia-toyota-rav-limited-extra-clean/qvZNgA9Quoy4K6psfBXB6b",
       "section": "daily-changes",
       "meaningful": false
     },
@@ -2522,23 +2769,39 @@
     },
     {
       "source": "Craigslist",
-      "result": "Highlander searched, and nine saved ads plus one new ad opened. Other models not searched yet."
+      "result": "Every preferred model searched. Nine saved ads and four new ones opened. Other new results, including a 2013 CR-V in Gaithersburg, were seen but not opened."
     },
     {
       "source": "AutoTrader",
-      "result": "CR-V searched and the saved listings opened. Other models not searched yet."
+      "result": "Highlander, RAV4, CR-V and RX searched. The saved listings and five new ones opened; about a dozen others were not."
     },
     {
       "source": "OfferUp",
-      "result": "Both approved private sales opened. No new search yet."
+      "result": "RAV4 searched, with six listings opened including both saved ones. Other models were not searched."
+    },
+    {
+      "source": "Facebook Marketplace",
+      "result": "One RAV4 search within 10 miles, read only, with three listings opened. Other models were not searched."
     },
     {
       "source": "CARFAX",
-      "result": "The new Germantown CR-V had no CARFAX page. Earlier CARFAX readings are dated January 1."
+      "result": "Three VINs tried, the Germantown CR-V and two private RAV4s. None had a page. Earlier CARFAX readings are dated January 1."
     },
     {
-      "source": "Facebook Marketplace, other dealer websites, lease takeovers and new leases",
-      "result": "Not checked yet in this version."
+      "source": "Dealer websites",
+      "result": "A & B Auto and Hankook Motors read; Hankook has no preferred model under $10,000. IAD Auto shows no prices, and only the first of seven pages was read. CarDeal's inventory did not load. Draft Auto and Auto Finance Center were not reached."
+    },
+    {
+      "source": "Lease takeovers",
+      "result": "LeaseTrader's first page for each of the five makes showed none of the seven models within 75 miles. A Leasehackr forum search for CR-V, Crosstrek and Forester since December 1 found nothing. The other four models were not searched there. Swapalease opened but ignored the distance and price filter."
+    },
+    {
+      "source": "New leases",
+      "result": "Two lease guides checked. Manufacturer offer pages were not opened."
+    },
+    {
+      "source": "Cars.com",
+      "result": "Showed a robot check, so it was not read."
     }
   ]
 }
